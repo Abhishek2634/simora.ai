@@ -58,3 +58,4 @@ To render the final video, use the Remotion CLI.
 npx remotion render CaptionedVideo out.mp4 --props=./input.json
 ```
 
+### Built with ❤️ by Abhishek.
