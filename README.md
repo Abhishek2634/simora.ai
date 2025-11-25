@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AutoCaption AI - Remotion Captioning Platform
 
-## Getting Started
+A full-stack web application that automatically generates and burns captions into videos using AI. Built with **Next.js**, **Remotion**, and **AssemblyAI**.
 
-First, run the development server:
+## 🚀 Features
+- **Auto-Captioning**: Uses AssemblyAI to transcribe speech to text (Hinglish supported 🇮🇳).
+- **Live Preview**: Real-time playback of captioned video in the browser.
+- **3 Styles**: Choose between Basic, News Ticker, and Karaoke styles.
+- **Hinglish Support**: Devanagari font support for mixed English/Hindi text.
+- **Video Export**: CLI command to render high-quality MP4 videos.
 
+## 🛠️ Tech Stack
+- **Frontend**: Next.js 15 (App Router), React, Tailwind CSS
+- **Video Engine**: Remotion
+- **AI Transcription**: AssemblyAI API
+- **Backend**: Next.js API Routes
+
+## 📦 Setup & Installation
+
+1. **Clone the repository**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd remotion-captions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Install Dependencies**
+```bash
+npm install --legacy-peer-deps
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Environment Variables**
+Create a `.env.local` file in the root directory:
+```bash
+ASSEMBLYAI_API_KEY=your_api_key_here
+```
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+4. **Add Fonts**
+Ensure `NotoSans-Regular.ttf` and `NotoSansDevanagari-Regular.ttf` are in `public/fonts/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🏃‍♂️ Running Locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 1. Start the UI (Preview Mode)
+```bash
+npm run dev
+```
 
-## Deploy on Vercel
+Open [http://localhost:3000](http://localhost:3000). Upload a video to see the captions generated in real-time.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 2. Export Video (Render to MP4)
+To render the final video, use the Remotion CLI.
+1. Move your video to the `public/` folder (e.g., `video.mp4`).
+2. Create a file `input.json` with your caption data (downloadable from the UI).
+3. Run:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx remotion render CaptionedVideo out.mp4 --props=./input.json
+```
+
