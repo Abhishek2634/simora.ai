@@ -1,12 +1,12 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { MyComposition } from './composition';
-import { CompositionProps, Caption } from '../types';
+import { Caption } from '../types';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition<CompositionProps>
+      <Composition
         id="CaptionedVideo"
         component={MyComposition}
         calculateMetadata={async ({ props }) => {
