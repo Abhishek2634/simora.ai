@@ -1,13 +1,17 @@
-export interface Caption {
-  start: number; // Start time in ms
-  end: number;   // End time in ms
-  text: string;
-}
+import { z } from 'zod';
 
-export type CaptionStyle = 'basic' | 'news' | 'karaoke';
+export const CaptionSchema = z.object({
+  start: z.number(),
+  end: z.number(),
+  text: z.string(),
+});
 
-export interface CompositionProps {
-  videoUrl: string;
-  captions: Caption[];
-  style: CaptionStyle;
-}
+export const CompositionPropsSchema = z.object({
+  videoUrl: z.string(),
+  style: z.enum(['basic', 'news', 'karaoke']),
+  captions: z.array(CaptionSchema),
+});
+
+export type Caption = z.infer<typeof CaptionSchema>;
+export type CaptionStyle = z.infer<typeof CompositionPropsSchema>['style'];
+export type CompositionProps = z.infer<typeof CompositionPropsSchema>;

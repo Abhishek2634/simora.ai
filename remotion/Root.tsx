@@ -1,7 +1,7 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { MyComposition } from './composition';
-import { Caption } from '../types';
+import { CompositionPropsSchema } from '../types';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -9,6 +9,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="CaptionedVideo"
         component={MyComposition}
+        schema={CompositionPropsSchema} 
         calculateMetadata={async ({ props }) => {
           const { captions } = props;
           if (!captions || captions.length === 0) {
@@ -17,8 +18,7 @@ export const RemotionRoot: React.FC = () => {
           
           const lastCaption = captions[captions.length - 1];
           const lastTimeMs = lastCaption.end;
-          
-          const durationInFrames = Math.ceil((lastTimeMs / 1000) * 30) + 60; 
+          const durationInFrames = Math.ceil((lastTimeMs / 1000) * 30) + 60;
           
           return {
             durationInFrames,
